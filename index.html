@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冰箱靈感室</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#263c34;background:#f5f0df;font-family:"Microsoft JhengHei",system-ui,sans-serif}
+body{margin:0;padding:28px 18px 40px}
+main{max-width:970px;margin:auto}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,45px);letter-spacing:.04em}
+header p{color:#486457;font-size:15px;font-weight:700;margin-top:6px}
+button,select{font:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #225f9e;outline-offset:4px}
+.scene{height:clamp(300px,53vw,480px);position:relative;isolation:isolate;overflow:hidden;border:3px solid #344b3d;border-radius:24px;background:linear-gradient(#ffefcb 0 59%,#deb17f 59% 62%,transparent 62%),repeating-linear-gradient(168deg,#f5cf9f 0 35px,#eec491 36px 39px,#f5cf9f 40px 73px);box-shadow:0 6px #d8ccb0}
+.tiles{position:absolute;inset:35% 0 41%;background:repeating-linear-gradient(90deg,transparent 0 48px,#e6d6ae 48px 50px),repeating-linear-gradient(0deg,#f9e6ba 0 24px,#e6d6ae 24px 26px);border-top:2px solid #e6d6ae}
+.window{position:absolute;left:46%;top:10%;width:20%;height:29%;overflow:hidden;border:7px solid #fff5d7;border-radius:45% 45% 5px 5px;background:linear-gradient(#8fcbd0,#d9edc2);box-shadow:0 0 0 2px #9d7954,0 5px #ccaa7c}
+.window::before{content:"";position:absolute;width:24%;aspect-ratio:1;right:15%;top:16%;background:#ffe28c;border-radius:50%;box-shadow:0 0 16px #fff4ac}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#fff5d7 47% 53%,transparent 53%),linear-gradient(transparent 58%,#fff5d7 58% 64%,transparent 64%)}
+.shelf{position:absolute;right:6%;top:29%;width:18%;height:6px;background:#9c6245;box-shadow:0 4px #574336;border-radius:3px;text-align:center}
+.shelf span{position:absolute;bottom:4px;left:5%;right:0;font-size:clamp(21px,4vw,38px);white-space:nowrap}
+.rug{position:absolute;bottom:4%;left:29%;width:49%;height:14%;border-radius:50%;background:#ca704e;border:6px solid #eb9e75;box-shadow:0 4px #a45e46;opacity:.8}
+.fridge{position:absolute;left:clamp(54px,9%,86px);bottom:21%;height:64%;width:29%;max-width:255px;border:3px solid #365c51;border-radius:19px 19px 12px 12px;background:#cfebd9;box-shadow:7px 8px #385d48,13px 17px #76543740;perspective:850px}
+.inside{position:absolute;inset:5px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:4px;padding:7px;background:linear-gradient(#fff9c5,#d7efe8 46%,#b2d9d0);border-radius:12px 12px 7px 7px}
+.inside button{background:#fffffff0;border:1px solid #90b7a5;border-bottom:3px solid #79a897;border-radius:8px;color:#1f483b;min-width:0;padding:2px;display:grid;place-content:center;line-height:1.1;font-size:clamp(10px,2.3vw,14px);font-weight:800}
+.inside button span{font-size:clamp(19px,4.4vw,34px);display:block}
+.inside button[data-empty=true]{visibility:hidden}
+.door{position:absolute;inset:-2px;border:3px solid #365c51;border-radius:18px 18px 10px 10px;background:linear-gradient(115deg,#8bcbb0,#5eae94);color:#214d3f;transform-origin:left center;transition:transform .52s cubic-bezier(.2,.8,.25,1),opacity .35s;box-shadow:inset 0 0 0 5px #ffffff28;font-weight:900;padding:0;z-index:2}
+.door::before{content:"";position:absolute;top:25%;left:0;right:0;height:3px;background:#427e6a}
+.door::after{content:"";position:absolute;right:9%;top:43%;height:32%;width:7px;background:#f8e5bb;border-radius:8px;box-shadow:2px 2px #43634c}
+.door span{display:block;margin:auto;background:#fff0c5;border:1px solid #52816d;border-radius:8px;padding:6px;width:max-content;max-width:75%;transform:rotate(-7deg);font-size:clamp(12px,2.6vw,16px)}
+.fridge.open .door{transform:rotateY(-121deg);opacity:.96}
+.fridge.open .door span{margin-left:9%;transform:rotateY(180deg);padding:4px 6px;white-space:nowrap}
+.fridge.open .door::after{left:26%;right:auto;top:62%;height:20%}
+.fridge.open .door:hover{background:linear-gradient(115deg,#a5d8c0,#72bba0)}
+.counter{position:absolute;z-index:2;right:5%;bottom:20%;height:33%;width:43%;border:3px solid #623e32;border-radius:12px;background:repeating-linear-gradient(90deg,#b66e4d 0 20%,#a35f43 20% 22%,#b66e4d 22% 31%);box-shadow:6px 8px #734b3970}
+.counter::before{content:"";position:absolute;left:-4%;right:-4%;top:-7%;height:25%;border:3px solid #674535;border-radius:10px;background:linear-gradient(#f8cf91 0 68%,#dea76d 68%);box-shadow:0 4px #814e38}
+.bowl{position:absolute;top:-19%;left:13%;width:33%;height:26%;border-radius:10% 10% 52% 52%;background:#d9e8c7;border:3px solid #526950;box-shadow:inset 0 6px #aac893}
+.pan{position:absolute;top:-12%;right:8%;width:35%;height:18%;border:3px solid #263f3d;border-radius:10px 10px 30px 30px;background:#4b6160}
+.pan::after{content:"";position:absolute;right:-28%;width:37%;top:9%;height:6px;border-radius:5px;background:#263f3d}
+.steam{position:absolute;left:19%;bottom:100%;color:#fff;font-size:26px;opacity:0;text-shadow:0 0 5px #975b36}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-21px)}}
+.chef{pointer-events:none;--unit:clamp(48px,10vw,88px);position:absolute;z-index:4;left:47%;bottom:12%;width:var(--unit);height:calc(var(--unit) * 1.48);transform:translateX(-50%);transition:left .48s ease-in-out}
+.chef.at-fridge{left:43%}.chef.at-counter{left:58%}
+.person{position:absolute;inset:0;filter:drop-shadow(0 5px 0 #553b333b)}
+.walk .person{animation:bob .22s alternate infinite}
+@keyframes bob{to{transform:translateY(-5px) rotate(3deg)}}
+.shadow{position:absolute;bottom:-3%;left:0;width:100%;height:10%;border-radius:50%;background:#5739223a}
+.hat{position:absolute;top:4%;left:14%;width:72%;height:29%;background:#fff9e7;border:2px solid #583b36;border-radius:46% 46% 19% 19%;box-shadow:inset 0 -6px #dfddd5;z-index:3}
+.hat::before,.hat::after{content:"";position:absolute;top:-27%;width:45%;height:55%;border-radius:50%;background:#fff9e7;border-top:2px solid #583b36}
+.hat::before{left:2%;rotate:-15deg}.hat::after{right:2%;rotate:15deg}
+.face{position:absolute;left:12%;top:25%;width:76%;height:38%;border-radius:39% 39% 45% 45%;border:2px solid #583b36;background:#f5bd90;z-index:2}
+.face::before{content:"";position:absolute;top:37%;left:26%;width:8%;height:15%;background:#412d2b;border-radius:50%;box-shadow:calc(var(--unit) * .25) 0 #412d2b}
+.face::after{content:"";position:absolute;left:42%;top:61%;width:18%;height:12%;border-radius:0 0 10px 10px;background:#883e38}
+.coat{position:absolute;top:57%;left:21%;width:58%;height:31%;border:2px solid #583b36;border-radius:12px;background:linear-gradient(110deg,#fff8e4 0 35%,#e16f54 36% 64%,#fff8e4 65%)}
+.arm{position:absolute;top:62%;left:67%;width:30%;height:12%;border:2px solid #583b36;border-radius:9px;background:#f5bd90;transform-origin:left}
+.reach .arm{animation:reach .29s alternate infinite}
+@keyframes reach{to{transform:rotate(-40deg)}}
+.foot{position:absolute;bottom:2%;left:22%;width:23%;height:13%;background:#443532;border-radius:6px}
+.foot.right{left:55%}.walk .foot{animation:step .22s alternate infinite}.walk .foot.right{animation-direction:alternate-reverse}
+@keyframes step{to{transform:translateY(-5px) rotate(-13deg)}}
+.carry{position:absolute;z-index:5;right:-11%;top:46%;font-size:clamp(23px,5vw,41px);filter:drop-shadow(0 2px 1px #402c3766)}
+.panel{margin-top:20px;border:2px solid #d2c7a6;border-radius:19px;background:#fffcf1;padding:16px 18px;display:grid;gap:12px}
+.panel h2{font-size:18px}.status{color:#4d6152;font-size:15px;min-height:1.5em}.tray{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:33px}
+.tray button{border:1px solid #aac4ae;background:#edf5e6;color:#2b4c38;border-radius:20px;padding:5px 9px;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.controls label{display:grid;gap:4px;font-size:13px;font-weight:700}.controls select{padding:8px;border-radius:8px;border:1px solid #aab8a3;background:#fffef8;color:#2b4c38}
+.cook{background:#2e6d54;color:white;padding:9px 16px;border:0;border-radius:9px;font-weight:800;box-shadow:0 3px #1b4937}
+.restart{background:#fff5d8;color:#2a5540;padding:8px 14px;border:1px solid #8ca68d;border-radius:9px;font-weight:800}
+.cook:disabled,.restart:disabled{opacity:.5;cursor:default}.recipe{padding:12px 14px;background:#f6e9ba;border-radius:10px;line-height:1.55}.recipe h3{margin:0 0 4px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.chef.at-stove{left:69%;bottom:17%}
+.scene .pan[data-device="電鍋"],.scene .pan[data-device="微波爐"]{height:36%;top:-30%;border-radius:8px;background:#e4dcbe;box-shadow:inset 0 0 0 3px #a2ae9a}
+.scene .pan[data-device="電鍋"]::after,.scene .pan[data-device="微波爐"]::after{right:12%;top:52%;width:17%;height:5px;background:#cb674f}
+.scene .pan[data-device="微波爐"]{background:linear-gradient(90deg,#526a63 70%,#e4dcbe 70%)}
+.pan.working .steam{animation:steam .75s infinite}
+.pan.tossing{animation:pan-toss .54s ease-in-out infinite;transform-origin:right}
+@keyframes pan-toss{50%{transform:translateY(-10px) rotate(-13deg)}}
+.action-label{position:absolute;z-index:6;right:4%;top:5%;padding:6px 11px;border:2px solid #6f5940;border-radius:14px;background:#fff8df;font-size:clamp(12px,2.4vw,16px);font-weight:800;color:#513d32}
+.action-food{position:absolute;z-index:7;left:63%;top:43%;pointer-events:none;display:flex;gap:3px;transform:translate(-50%,-50%);font-size:clamp(18px,4.4vw,34px);filter:drop-shadow(1px 3px 0 #5d3d3740)}
+.action-food.dropping{animation:food-drop .75s ease-in both}
+.action-food.tossing{left:82%;top:45%;animation:food-toss .54s ease-out infinite}
+@keyframes food-drop{0%{opacity:1}55%{top:28%;opacity:1}100%{left:82%;top:46%;opacity:0}}
+@keyframes food-toss{0%,100%{transform:translate(-50%,3px) scale(.65);opacity:0}45%{transform:translate(-47%,-42px) rotate(-14deg);opacity:1}75%{opacity:1}}
+.chef{transition:left .48s ease-in-out,bottom .48s ease-in-out,transform .48s ease-in-out}
+.chef.at-front{left:50%;bottom:6%;transform:translateX(-50%) scale(1.48);transform-origin:50% 100%;z-index:8}
+.action-label{max-width:58%;overflow-wrap:anywhere;z-index:10}
+.plate{position:absolute;z-index:6;left:94%;top:60%;translate:-20% 0;width:clamp(48px,9vw,84px);height:clamp(28px,4.8vw,44px);isolation:isolate;pointer-events:none}
+.plate::before{content:"";position:absolute;inset:39% -6% 0;border:2px solid #6e7779;border-radius:50%;background:linear-gradient(#fbf6e3,#c2c8c6);box-shadow:0 3px 0 #35413c55}
+.plated-food{position:absolute;inset:4% 0 14%;display:grid;place-items:center;font-size:clamp(22px,4.2vw,38px);opacity:0;transition:opacity .2s .13s}
+.cloche{position:absolute;inset:1% 2% 19%;z-index:2;border:2px solid #536367;border-radius:50% 50% 12% 12% / 90% 90% 13% 13%;background:linear-gradient(108deg,#6e8389 1%,#bfcdd0 22%,#f7f9f6 40%,#a3b7bc 65%,#758990 100%);box-shadow:inset 0 -4px #607278,0 2px #55666a70;transform-origin:88% 90%;transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.cloche::before{content:"";position:absolute;left:39%;top:-35%;width:22%;height:30%;border:2px solid #536367;border-radius:50% 50% 35% 35%;background:linear-gradient(100deg,#829398,#edf4f3,#8c9ea4)}
+.cloche::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-9%;height:15%;border-radius:12px;border:1px solid #536367;background:linear-gradient(#dbe7e7,#75888d)}
+.plate.revealed .cloche{transform:translate(31%,-94%) rotate(27deg)}
+.plate.revealed .plated-food{opacity:1}
+.plate-steam{position:absolute;inset:6% 13% auto;height:55%;z-index:3}
+.plate-steam i{position:absolute;bottom:0;left:8%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 20%,#fffdf2c9 54%,transparent 73%);filter:drop-shadow(0 1px 1px #a8a186);opacity:0}
+.plate-steam i:nth-child(2){left:39%;animation-delay:.12s}
+.plate-steam i:nth-child(3){left:64%;animation-delay:.22s}
+.plate.revealed .plate-steam i{animation-name:platter-steam;animation-duration:.95s;animation-fill-mode:both}
+@keyframes platter-steam{0%{opacity:0;transform:translate(0,3px) scale(.45)}28%{opacity:1}100%{opacity:0;transform:translate(-5px,-44px) scale(1.5)}}
+.recipe .meal-title{margin:0 0 12px;font-size:19px}
+.recipe .item-list{font-size:14px;color:#465948;margin-bottom:4px}
+.controls .time-control{width:clamp(150px,32vw,275px)}
+.controls .time-control label{display:flex;justify-content:space-between;gap:10px}
+#time-value{font-weight:900;color:#215941;white-space:nowrap}
+#time{width:100%;margin:5px 0 0;accent-color:#2e6d54;cursor:pointer}
+#time:focus-visible{outline:3px solid #225f9e;outline-offset:3px}
+.time-limits{display:flex;justify-content:space-between;font-size:12px;color:#4d6152}
+.scene .pan[data-device="氣炸鍋"]{height:40%;top:-34%;border:3px solid #343d3a;border-radius:43% 43% 14% 14%;background:linear-gradient(#5b625d 0 43%,#333c39 44%);box-shadow:inset 0 0 0 3px #87928a}
+.scene .pan[data-device="氣炸鍋"]::after{right:44%;top:48%;width:12%;height:45%;background:#edb879}
+.scene .pan[data-device="烤箱"]{height:36%;top:-30%;border:3px solid #45463e;border-radius:7px;background:linear-gradient(90deg,#626159 74%,#dfc28e 74%);box-shadow:inset 0 0 0 3px #b4a387}
+.scene .pan[data-device="烤箱"]::after{left:12%;top:13%;width:51%;height:4px;background:#eee3c4}
+.scene .pan.working[data-device="烤箱"]{background:linear-gradient(90deg,#ef9457 74%,#dfc28e 74%)}
+.scene .pan.working[data-device="氣炸鍋"]{box-shadow:inset 0 0 0 3px #87928a,0 3px 9px #f8af5b}
+.controls{column-gap:16px;row-gap:14px}
+.tool-group{padding:0;border:0;margin:0;min-width:0}
+.tool-group legend{padding:0;margin-bottom:5px;font-size:14px;font-weight:800}
+.tool-group legend span{font-weight:600;color:#4d6152}
+.tool-options{display:flex;flex-wrap:wrap;gap:5px}
+.controls .tool-options label{display:flex;align-items:center;gap:4px;background:#fffef8;border:1px solid #aab8a3;border-radius:8px;padding:6px;cursor:pointer}
+.tool-options label:has(:checked){background:#edf5e6;border-color:#548364;color:#204b35}
+.tool-options label:has(:disabled){cursor:default}
+.tool-options input{margin:0;accent-color:#2e6d54}
+.tool-options input:focus-visible{outline:2px solid #225f9e;outline-offset:2px}
+.inside button[data-staple=true]{background:#ffefbd;border-color:#b78957}
+.recipe article+article{border-top:1px solid #d9c48c;margin-top:10px;padding-top:10px}
+.recipe .recipe-meta{font-size:13px;color:#53654d;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>冰箱靈感室</h1><p>開冰箱、拿食材，看看今天能煮什麼。</p></div></header>
+<section class="scene" id="scene" aria-label="互動廚房">
+  <div class="tiles" aria-hidden="true"></div><div class="window" aria-hidden="true"></div>
+  <div class="shelf" aria-hidden="true"><span>🪴 🫙</span></div><div class="rug" aria-hidden="true"></div>
+  <div class="fridge" id="fridge">
+    <div class="inside" id="ingredients" inert></div>
+    <button class="door" id="door" aria-expanded="false" aria-controls="ingredients" aria-label="打開冰箱"><span id="door-label" aria-hidden="true">打開冰箱</span></button>
+  </div>
+  <div class="counter" aria-hidden="true"><div class="bowl"></div><div class="pan" id="pan"><span class="steam">♨</span></div></div>
+  <div class="chef" id="chef" aria-hidden="true">
+    <div class="plate" id="plate" aria-hidden="true" hidden>
+      <span class="plated-food" id="plated-food"></span>
+      <span class="cloche"></span>
+      <span class="plate-steam"><i></i><i></i><i></i></span>
+    </div>
+    <div class="shadow"></div><div class="person"><div class="foot"></div><div class="foot right"></div><div class="coat"></div><div class="arm"></div><div class="face"></div><div class="hat"></div><span class="carry" id="carry"></span></div>
+  </div>
+  <div class="action-label" id="action-label" aria-hidden="true" hidden></div>
+  <div class="action-food" id="action-food" aria-hidden="true" hidden></div>
+</section>
+<section class="panel">
+  <h2>料理台 <span id="count">（0）</span></h2>
+  <p class="status" id="status" role="status">先點綠色冰箱，小廚師會幫你開門。</p>
+  <div class="tray" id="tray" aria-label="已選食材"></div>
+  <div class="controls">
+    <fieldset id="tool" class="tool-group">
+      <legend>可用器材 <span>（可複選）</span></legend>
+      <div class="tool-options">
+        <label><input type="checkbox" value="瓦斯爐"><span>瓦斯爐</span></label>
+        <label><input type="checkbox" value="微波爐"><span>微波爐</span></label>
+        <label><input type="checkbox" value="電鍋"><span>電鍋</span></label>
+        <label><input type="checkbox" value="氣炸鍋"><span>氣炸鍋</span></label>
+        <label><input type="checkbox" value="烤箱"><span>烤箱</span></label>
+      </div>
+    </fieldset>
+    <div class="time-control">
+      <label for="time">料理時間上限 <output id="time-value" for="time">20 分鐘</output></label>
+      <input type="range" id="time" min="1" max="60" step="1" value="20" aria-valuetext="20 分鐘">
+      <div class="time-limits" aria-hidden="true"><span>1 分鐘</span><span>60 分鐘</span></div>
+    </div>
+    <button class="cook" id="cook" disabled>開始料理</button>
+    <button class="restart" id="restart" type="button">重新製作</button>
+  </div>
+  <div class="recipe" id="recipe" role="status" hidden></div>
+</section>
+</main>
+<script>
+const foods = {
+  tomato:['🍅','番茄'], egg:['🥚','雞蛋'], greens:['🥬','青江菜'],
+  corn:['🌽','熟玉米粒'], tofu:['◻️','板豆腐'], carrot:['🥕','紅蘿蔔'],
+  broccoli:['🥦','花椰菜'], potato:['🥔','馬鈴薯'], mushroom:['🍄','蘑菇'],
+  cheese:['🧀','起司'], bread:['🍞','吐司'], onion:['🧅','洋蔥'],
+  garlic:['🧄','蒜頭'], pepper:['🫑','甜椒'], cucumber:['🥒','小黃瓜'],
+  squash:['🎃','南瓜'], sweetPotato:['🍠','地瓜'], cabbage:['🥬','高麗菜'],
+  eggplant:['🍆','茄子'], lemon:['🍋','檸檬'], apple:['🍎','蘋果'],
+  banana:['🍌','香蕉'], pineapple:['🍍','鳳梨'], avocado:['🥑','酪梨'],
+  rice:['🍚','熟白飯'], pasta:['🍜','麵條'], scallion:['🌿','蔥'],
+  edamame:['🫛','熟毛豆'], butter:['🧈','奶油'], milk:['🥛','鮮奶'],
+  oats:['🥣','燕麥片'], zucchini:['🥒','櫛瓜'], chestnut:['🌰','熟栗子'],
+  seaweed:['🍙','海苔'], chickpea:['🫘','熟鷹嘴豆'], honey:['🍯','蜂蜜'],
+  udon:['🍜','烏龍麵'], glassNoodles:['🍜','冬粉'], steamedBun:['🥟','饅頭']
+};
+const recipes = [
+  ['番茄炒蛋','瓦斯爐',10,['tomato','egg'],'番茄切塊，雞蛋打散。炒熟雞蛋盛起，炒軟番茄後倒回雞蛋拌炒調味。'],
+  ['青江菜豆腐湯','瓦斯爐',10,['greens','tofu'],'水滾後加入切好的板豆腐和青江菜，煮至青菜熟透後以鹽調味。'],
+  ['玉米豆腐盅','微波爐',5,['corn','tofu'],'熟玉米粒和豆腐放進可微波的碗，蓋上留縫的微波蓋，加熱至熱透。'],
+  ['番茄蒸蛋','電鍋',20,['tomato','egg'],'蛋液和水拌勻，加入切小的番茄，用電鍋蒸到蛋液完全凝固。'],
+  ['番茄紅蘿蔔湯','瓦斯爐',20,['tomato','carrot'],'番茄和紅蘿蔔切小，加水煮到紅蘿蔔軟透，再加鹽調味。'],
+  ['蒜香花椰菜','氣炸鍋',15,['broccoli','garlic'],'花椰菜拌少量油和鹽，180°C 氣炸 8～10 分鐘，最後 2 分鐘加入蒜末。'],
+  ['脆皮椒鹽薯塊','氣炸鍋',30,['potato','pepper'],'馬鈴薯切小塊、拌油和鹽，190°C 氣炸約 18～22 分鐘，中途搖晃炸籃，最後約 5 分鐘加甜椒。'],
+  ['茄子豆腐塊','氣炸鍋',25,['eggplant','tofu'],'茄子與擦乾的豆腐切塊拌油，190°C 氣炸約 12～16 分鐘，中途翻動。'],
+  ['檸檬櫛瓜','氣炸鍋',15,['zucchini','lemon'],'櫛瓜切厚片拌油，185°C 氣炸約 8～10 分鐘，出鍋後擠檸檬汁。'],
+  ['地瓜栗子小點','氣炸鍋',30,['sweetPotato','chestnut'],'地瓜切小塊，在 185°C 氣炸約 18～22 分鐘，最後約 3 分鐘加熟栗子。'],
+  ['毛豆鷹嘴豆脆點','氣炸鍋',25,['edamame','chickpea'],'熟毛豆和熟鷹嘴豆瀝乾拌油，190°C 氣炸約 12～16 分鐘，中途晃動炸籃。'],
+  ['香烤南瓜洋蔥','烤箱',40,['squash','onion'],'南瓜切薄塊、洋蔥切瓣，拌油和鹽。用預熱至 200°C 的烤箱烤約 25 分鐘，烤到南瓜叉得透。'],
+  ['起司蘑菇焗烤','烤箱',25,['mushroom','cheese'],'蘑菇放進烤皿，鋪上起司。放入已預熱至 200°C 的烤箱，烤約 12～15 分鐘。'],
+  ['鳳梨吐司','烤箱',15,['pineapple','bread'],'鳳梨瀝乾切薄片後鋪在吐司上，用預熱至 190°C 的烤箱烤約 6～8 分鐘。'],
+  ['蜂蜜烤蘋果','烤箱',30,['apple','honey'],'蘋果切瓣放入烤皿，在預熱至 190°C 的烤箱烤約 18～22 分鐘，出爐後淋少許蜂蜜。'],
+  ['奶油烤花椰菜','烤箱',35,['butter','broccoli'],'花椰菜拌融化的奶油和鹽，在預熱至 200°C 的烤箱烤約 18～22 分鐘。'],
+  ['香蕉燕麥烤餅','烤箱',30,['banana','oats'],'香蕉壓成泥，拌入燕麥片後壓成小餅，在預熱至 180°C 的烤箱烤約 15～18 分鐘。'],
+  ['青蔥高麗菜','瓦斯爐',10,['cabbage','scallion'],'蔥白先炒香，加入切絲高麗菜拌炒，最後撒入蔥綠。'],
+  ['蘑菇鮮奶拌麵','瓦斯爐',25,['pasta','milk','mushroom'],'麵依包裝煮熟，蘑菇炒軟後加少量鮮奶，小火收成醬汁，再拌入麵條。'],
+  ['玉米海苔飯','微波爐',5,['rice','seaweed','corn'],'白飯拌熟玉米粒，加蓋留縫微波至熱透，撒上海苔碎。'],
+  ['檸檬酪梨吐司','烤箱',15,['avocado','bread','lemon'],'吐司用預熱至 180°C 的烤箱烤約 5 分鐘，鋪上酪梨後擠少許檸檬汁。'],
+  ['酪梨小黃瓜溫吐司','烤箱',15,['cucumber','avocado','bread'],'吐司用預熱至 180°C 的烤箱烤約 5 分鐘，出爐後鋪上酪梨和小黃瓜片。'],
+  ['番茄起司焗烤飯',['微波爐','烤箱'],25,['rice','tomato','cheese'],'白飯加番茄丁，蓋上留縫的微波蓋，加熱到熱透。移到可進烤箱的烤皿，撒上起司，用預熱至 200°C 的烤箱烤至起司上色。'],
+  ['蒜香花椰菜拌麵',['瓦斯爐','氣炸鍋'],25,['pasta','broccoli','garlic'],'在瓦斯爐上依包裝煮熟麵條。花椰菜拌少量油，在 180°C 氣炸約 8～10 分鐘，最後 2 分鐘放蒜末。將麵、蔬菜和少量煮麵水拌勻。'],
+  ['青蔥蛋炒飯','瓦斯爐',15,['rice','egg','scallion'],'蔥白炒香，倒入蛋液炒至凝固。放入熟白飯炒散並加熱至熱透，最後撒蔥綠。'],
+  ['番茄蒜香拌麵','瓦斯爐',20,['pasta','tomato','garlic'],'麵依包裝煮熟，以少量油炒香蒜末，放入番茄煮軟，再加麵和少量煮麵水拌勻。'],
+  ['毛豆玉米飯','電鍋',20,['rice','edamame','corn'],'熟白飯拌熟毛豆、熟玉米粒和少許水，用電鍋加熱至熱透後拌勻。'],
+  ['氣炸奶油吐司','氣炸鍋',10,['bread','butter'],'吐司薄薄抹一層奶油，放入炸籃，以 180°C 氣炸約 4～6 分鐘，烤到邊緣金黃。'],
+  ['蒜香奶油吐司','烤箱',15,['bread','butter','garlic'],'蒜頭切成細末，與軟化的奶油拌勻，薄薄抹在吐司上。放入預熱至 180°C 的烤箱，烤約 6～8 分鐘，直到吐司邊緣金黃。'],
+  ['氣炸蒜香奶油吐司','氣炸鍋',10,['bread','butter','garlic'],'將蒜末和軟化的奶油拌勻，薄抹在吐司上。抹面朝上放進炸籃，以 170°C 氣炸約 4～6 分鐘，烤到邊緣金黃。'],
+  ['脆烤吐司','烤箱',15,['bread'],'烤箱預熱至 180°C，將吐司烤約 5 分鐘，依上色程度調整。'],
+  ['氣炸吐司丁','氣炸鍋',10,['bread'],'吐司切丁，放入炸籃鋪平，以 175°C 氣炸約 5～7 分鐘，中途搖一次炸籃。'],
+  ['豆腐青菜烏龍麵','瓦斯爐',15,['udon','tofu','greens'],'板豆腐切塊，加水煮滾後放入烏龍麵，依包裝煮熟。起鍋前加入切好的青江菜煮軟，最後用鹽或醬油調味。'],
+  ['香菇炒烏龍麵','瓦斯爐',15,['udon','mushroom','onion'],'洋蔥切絲、蘑菇切片，入鍋炒香。烏龍麵依包裝煮熟，瀝乾後與蔬菜和少量醬油拌炒。'],
+  ['番茄豆腐冬粉','瓦斯爐',20,['glassNoodles','tomato','tofu'],'冬粉依包裝泡軟。番茄切丁煮成湯底，加入切塊的板豆腐和冬粉，煮到冬粉熟透後調味。'],
+  ['香菇高麗菜冬粉','瓦斯爐',20,['glassNoodles','mushroom','cabbage'],'蘑菇和高麗菜炒香，倒入少量水和醬油，再放入依包裝泡軟的冬粉煮熟。'],
+  ['起司饅頭片','氣炸鍋',12,['steamedBun','cheese'],'饅頭切片，鋪上起司，在 170°C 氣炸約 5～7 分鐘，至起司融化且饅頭熱透。'],
+  ['蒸玉米起司饅頭','電鍋',20,['steamedBun','corn','cheese'],'將饅頭剖開，夾入熟玉米粒和起司，放入電鍋蒸到饅頭熱透、起司融化。']
+,
+  ['番茄玉米燴飯','瓦斯爐',15,['rice','tomato','corn'],'番茄切丁炒軟，加少量水和熟玉米粒煮成醬，加入白飯拌炒至熱透。'],
+  ['蘑菇起司飯盅','微波爐',10,['rice','mushroom','cheese'],'蘑菇切薄片加蓋留縫，先微波至熟軟，再拌入白飯並鋪起司，續加熱至整碗熱透。'],
+  ['豆腐海苔拌飯','微波爐',8,['rice','tofu','seaweed'],'板豆腐切小丁，與白飯同放可微波碗，加蓋留縫，加熱至熱透，最後撒上海苔與少許醬油。'],
+  ['青江菜豆腐燴飯','瓦斯爐',15,['rice','tofu','greens'],'豆腐切丁略煎，再炒切小的青江菜。加少量水與醬油煮一下，淋在熱飯上。'],
+  ['番茄蛋花麵','瓦斯爐',15,['pasta','egg','tomato'],'番茄炒軟後加水煮滾，放入麵條，依包裝煮熟。淋入蛋液，煮到蛋花完全凝固。'],
+  ['蒜香甜椒拌麵','瓦斯爐',20,['pasta','garlic','pepper'],'煮熟麵條。甜椒切細條炒軟，加入蒜末炒香，拌入麵和少許煮麵水。'],
+  ['南瓜鮮奶拌麵','瓦斯爐',25,['pasta','squash','milk'],'南瓜切小丁，煮軟後壓成泥，加鮮奶小火拌勻，再加入煮熟的麵條。'],
+  ['番茄起司吐司披薩','烤箱',15,['bread','tomato','cheese'],'番茄切薄、拭乾水分，鋪在吐司上並撒起司，放入預熱至 190°C 的烤箱烤約 7～9 分鐘。'],
+  ['氣炸鳳梨起司吐司','氣炸鍋',12,['bread','pineapple','cheese'],'將瀝乾切薄的鳳梨壓在起司片下，以 170°C 氣炸約 5～7 分鐘，烤到起司融化。'],
+  ['蘋果蜂蜜脆吐司','烤箱',18,['bread','apple','honey'],'吐司鋪上薄蘋果片，放入預熱至 190°C 的烤箱烤約 8～10 分鐘，出爐後淋蜂蜜。'],
+  ['香蕉奶油吐司','烤箱',15,['bread','banana','butter'],'吐司抹奶油並鋪上香蕉片，放入預熱至 185°C 的烤箱烤約 7～8 分鐘。'],
+  ['椒香烤洋蔥薯塊','烤箱',40,['potato','onion','pepper'],'馬鈴薯切小塊，與洋蔥、甜椒拌油鹽；用預熱至 200°C 的烤箱烤至薯塊鬆軟，中途翻面。'],
+  ['玉米起司薯泥','微波爐',15,['potato','corn','cheese'],'馬鈴薯切小丁加少量水，蓋上留縫的微波蓋煮軟，壓成泥後拌玉米，鋪起司再加熱。'],
+  ['奶油蒜香薯泥','電鍋',30,['potato','garlic','butter'],'薯塊和蒜瓣用電鍋蒸至能輕鬆壓碎，趁熱加奶油拌成泥。'],
+  ['蔥花煎薯餅','瓦斯爐',25,['potato','scallion','egg'],'馬鈴薯刨絲擠乾，拌入蛋液與蔥花，壓成薄餅，每面煎至金黃，確認薯絲熟軟且蛋液凝固。'],
+  ['蜂蜜氣炸地瓜','氣炸鍋',25,['sweetPotato','honey'],'地瓜切小塊拌少量油，在 185°C 氣炸約 16～20 分鐘；確認熟透後出鍋淋蜂蜜。'],
+  ['蘋果地瓜蒸盅','電鍋',30,['sweetPotato','apple'],'地瓜和蘋果去皮切小丁，放在耐熱碗，用電鍋蒸到地瓜叉得透，趁熱拌勻。'],
+  ['奶香地瓜泥','微波爐',12,['sweetPotato','milk'],'地瓜切小塊加少量水，用留縫的微波蓋蓋住，加熱至可壓成泥。倒掉多餘水分，再分次拌入少量鮮奶。'],
+  ['焗烤起司地瓜','烤箱',55,['sweetPotato','cheese'],'地瓜縱切，用預熱至 200°C 的烤箱烤到叉得透，再撒起司續烤數分鐘。'],
+  ['甜椒洋蔥炒烏龍','瓦斯爐',15,['udon','pepper','onion'],'洋蔥與甜椒切絲炒軟，加入依包裝煮熟的烏龍麵，拌少許醬油炒勻。'],
+  ['玉米蛋花烏龍','瓦斯爐',15,['udon','egg','corn'],'熟玉米粒加水煮滾，加入烏龍煮熟，邊攪拌邊淋蛋液，煮到蛋花凝固。'],
+  ['蔥香茄子烏龍','瓦斯爐',20,['udon','eggplant','scallion'],'茄子切小滾刀塊，加油和少許水燜軟，用醬油調味，拌入煮熟的烏龍與蔥花。'],
+  ['玉米青菜冬粉湯','瓦斯爐',15,['glassNoodles','corn','greens'],'熟玉米粒加水煮滾，加入依包裝泡軟的冬粉煮熟，放入切好的青江菜再煮至熟。'],
+  ['紅蘿蔔蔥香冬粉','瓦斯爐',20,['glassNoodles','carrot','scallion'],'紅蘿蔔切絲與蔥白炒香，加入泡好的冬粉、少量水和醬油，煮熟收汁後撒蔥綠。'],
+  ['豆腐高麗菜蒸冬粉','電鍋',25,['glassNoodles','tofu','cabbage'],'冬粉依包裝泡軟，放入耐熱深盤，鋪上切絲的高麗菜和豆腐，加少量水與醬油蒸到冬粉和菜熟透。'],
+  ['饅頭番茄起司盞','烤箱',18,['steamedBun','tomato','cheese'],'將饅頭剖半，鋪上薄番茄片與起司，在預熱至 190°C 的烤箱烤到起司融化，饅頭熱透。'],
+  ['焦香香蕉饅頭','氣炸鍋',12,['steamedBun','banana','butter'],'饅頭切片，薄抹奶油並輕壓香蕉薄片在表面，用 165°C 氣炸約 5 分鐘。'],
+  ['蒜香奶油饅頭條','烤箱',15,['steamedBun','garlic','butter'],'蒜末拌入軟化奶油，薄抹在饅頭條上，用預熱至 190°C 的烤箱烤至邊緣金黃。'],
+  ['鳳梨甜椒烤盤','烤箱',25,['pineapple','pepper','onion'],'鳳梨、甜椒和洋蔥切塊拌少量油與鹽，用預熱至 200°C 的烤箱烤約 15 分鐘。'],
+  ['櫛瓜起司小圓餅','氣炸鍋',15,['zucchini','cheese'],'櫛瓜切厚片擦乾，薄鋪起司，以 175°C 氣炸約 7～9 分鐘。'],
+  ['南瓜燕麥蒸盅','電鍋',30,['squash','oats','milk'],'南瓜切成小丁，和燕麥、鮮奶放入耐熱深碗，蒸到南瓜熟軟、燕麥吸收液體。'],
+  ['蘋果香蕉燕麥杯','微波爐',10,['apple','banana','oats'],'蘋果切小丁、香蕉壓泥，與燕麥加水拌在可微波深碗中，分次加熱並攪拌，直到燕麥變軟。']
+];
+const get = id => document.getElementById(id);
+const fridge=get('fridge'), chef=get('chef'), door=get('door'), inside=get('ingredients');
+const tray=get('tray'), status=get('status'), cook=get('cook'), restart=get('restart');
+const tool=get('tool'), time=get('time'), recipe=get('recipe'), carry=get('carry');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const selected=new Set();
+const foodIds=Object.keys(foods);
+const staples=['rice','pasta','bread','potato','sweetPotato','udon','glassNoodles','steamedBun','oats'];
+const staplePairs=staples.flatMap((first,index)=>staples.slice(index+1).map(second=>[first,second]));
+const toolChoices=Array.from(tool.querySelectorAll('input'));
+const devicesFor=dish=>Array.isArray(dish[1])?dish[1]:[dish[1]];
+const chosenTools=()=>new Set(toolChoices.filter(input=>input.checked).map(input=>input.value));
+const canUse=(dish,appliances)=>devicesFor(dish).every(device=>appliances.has(device));
+const mainMeals=recipes.filter(([, , ,items])=>
+  items.length>=2&&items.filter(id=>staples.includes(id)).length===1&&items.filter(id=>!staples.includes(id)).length<=2
+);
+let suggestedMeal;
+let stockedMeals=[];
+let lastPair;
+let stocked=[];
+const pan=get('pan'), actionLabel=get('action-label'), actionFood=get('action-food'), plate=get('plate');
+let busy=false, opened=false, position='';
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced.matches?0:ms));
+
+function pick(items){
+  return items[Math.floor(Math.random()*items.length)];
+}
+function pickNearBest(items,score){
+  const ranked=items.map(item=>({item,score:score(item)}));
+  const best=Math.max(...ranked.map(entry=>entry.score));
+  return pick(ranked.filter(entry=>entry.score>=best-1)).item;
+}
+function restock(){
+  const appliances=chosenTools();
+  const untouchedMeals=mainMeals.filter(dish=>dish[3].every(id=>!selected.has(id)));
+  const untouchedStaples=new Set(untouchedMeals.flatMap(dish=>dish[3].filter(id=>staples.includes(id))));
+  const freshPairs=staplePairs.filter(pair=>pair!==lastPair);
+  const availablePairs=freshPairs.filter(pair=>pair.every(id=>untouchedStaples.has(id)));
+  const pool=availablePairs.length?untouchedMeals:mainMeals;
+  const pairs=availablePairs.length?availablePairs:freshPairs;
+  const matching=pool.filter(dish=>canUse(dish,appliances)&&dish[2]<=Number(time.value));
+  const matchingStaples=new Set(matching.flatMap(dish=>dish[3].filter(id=>staples.includes(id))));
+  const twoMatches=pairs.filter(pair=>pair.every(id=>matchingStaples.has(id)));
+  const oneMatch=pairs.filter(pair=>pair.some(id=>matchingStaples.has(id)));
+  const pair=pick(twoMatches.length?twoMatches:oneMatch.length?oneMatch:pairs);
+  lastPair=pair;
+  const mealOptions=pair.map(id=>{
+    const available=matching.filter(dish=>dish[3].includes(id));
+    return available.length?available:pool.filter(dish=>dish[3].includes(id));
+  });
+  const score=batch=>recipes.reduce((total,dish)=>{
+    if(!dish[3].every(id=>batch.has(id)))return total;
+    return total+(canUse(dish,appliances)&&dish[2]<=Number(time.value)?2:1);
+  },0);
+  const combinations=mealOptions[0].flatMap(first=>mealOptions[1].map(second=>[first,second]));
+  stockedMeals=pickNearBest(combinations,dishes=>score(new Set(dishes.flatMap(dish=>dish[3]))));
+
+  suggestedMeal=stockedMeals.find(dish=>matching.includes(dish))??stockedMeals[0];
+  const extras=[...new Set(stockedMeals.flatMap(dish=>dish[3].filter(id=>!staples.includes(id))))];
+  while(extras.length<4){
+    const remaining=foodIds.filter(id=>!staples.includes(id)&&!extras.includes(id));
+    const unclaimed=remaining.filter(id=>!selected.has(id));
+    const candidates=unclaimed.length?unclaimed:remaining;
+    extras.push(pickNearBest(candidates,id=>score(new Set([...pair,...extras,id]))));
+  }
+  stocked=[...pair,...extras];
+  renderStock();
+}
+function mealHint(dish){
+  const ingredients=dish[3].map(id=>foods[id][1]).join('＋');
+  return '可以用'+ingredients+'，搭配'+devicesFor(dish).join('＋')+'做'+dish[0]+'（'+dish[2]+' 分鐘）。';
+}
+function renderStock(){
+  inside.replaceChildren();
+  for(const id of stocked){
+    const [icon,name]=foods[id];
+    const button=document.createElement('button');
+    button.dataset.food=id;
+    if(staples.includes(id)){
+      button.dataset.staple='true';
+      button.setAttribute('aria-label',name+'（本次主食）');
+    }
+    button.dataset.empty=String(selected.has(id));
+    const picture=document.createElement('span');
+    picture.setAttribute('aria-hidden','true');
+    picture.textContent=icon;
+    button.append(picture,name);
+    button.addEventListener('click',()=>moveFood(id));
+    inside.append(button);
+  }
+}
+function refresh(){
+  get('count').textContent='（'+selected.size+'）';
+  cook.disabled=busy || !selected.size || !chosenTools().size;
+  restart.disabled=busy;
+}
+async function walk(destination){
+  if(position===destination)return;
+  chef.classList.add('walk');
+  if(position==='front')plate.hidden=true;
+  if(position)chef.classList.remove('at-'+position);
+  position=destination;
+  chef.classList.add('at-'+position);
+  await wait(480);
+  chef.classList.remove('walk');
+}
+async function perform(action){
+  if(busy)return;
+  busy=true;
+  refresh();
+  try{await action();}
+  finally{busy=false;refresh();}
+}
+function setOpen(value){
+  opened=value;
+  fridge.classList.toggle('open',value);
+  door.setAttribute('aria-expanded',String(value));
+  door.setAttribute('aria-label',value?'關冰箱':'打開冰箱');
+  get('door-label').textContent=value?'關門':'打開冰箱';
+  inside.inert=!value;
+}
+door.addEventListener('click',()=>perform(async()=>{
+  const opening=!opened;
+  status.textContent=opening?'小廚師走去開冰箱…':'小廚師走去關冰箱…';
+  await walk('fridge');
+  chef.classList.add('reach');
+  if(opening)restock();
+  setOpen(opening);
+  await wait(520);
+  chef.classList.remove('reach');
+  status.textContent=opening?mealHint(suggestedMeal):'冰箱關好了，再點一次門就會換一批食材。';
+  const next=opening?Array.from(inside.children).find(button=>button.dataset.empty==='false'):door;
+  (next??door).focus();
+}));
+function moveFood(id){
+  return perform(async()=>{
+    const [icon,name]=foods[id];
+    const returning=selected.has(id);
+    recipe.hidden=true;
+    plate.hidden=true;
+    actionLabel.hidden=true;
+    if(!opened){
+      await walk('fridge');
+      restock();
+      setOpen(true);
+      await wait(520);
+    }
+    status.textContent=returning?'正在把'+name+'放回冰箱…':'正在拿'+name+'…';
+    await walk(returning?'counter':'fridge');
+    chef.classList.add('reach');
+    await wait(210);
+    carry.textContent=icon;
+    const pickedButton=inside.querySelector('[data-food="'+id+'"]');
+    const moveFocus=!returning&&document.activeElement===pickedButton;
+    if(!returning){
+      selected.add(id);
+      pickedButton.dataset.empty='true';
+    }
+    chef.classList.remove('reach');
+    await walk(returning?'fridge':'counter');
+    carry.textContent='';
+    if(returning){
+      selected.delete(id);
+      tray.querySelector('[data-food="'+id+'"]').remove();
+      if(!stocked.includes(id)&&!staples.includes(id)){
+        const slot=stocked.findIndex(food=>!staples.includes(food)&&!stockedMeals.some(dish=>dish[3].includes(food))&&!selected.has(food));
+        if(slot!==-1){
+          stocked[slot]=id;
+          renderStock();
+        }
+      }
+      const shelfButton=inside.querySelector('[data-food="'+id+'"]');
+      if(shelfButton)shelfButton.dataset.empty='false';
+      (shelfButton??Array.from(inside.children).find(button=>button.dataset.empty==='false')??door).focus();
+    }else{
+      const chip=document.createElement('button');
+      chip.dataset.food=id;
+      chip.textContent=icon+' '+name+' ×';
+      chip.setAttribute('aria-label','把'+name+'放回冰箱');
+      chip.addEventListener('click',()=>moveFood(id));
+      tray.append(chip);
+      if(moveFocus)chip.focus({preventScroll:true});
+    }
+    status.textContent=returning?name+'已放回冰箱。':'已放好'+name+'。可以繼續挑，或選器材和時間。';
+  });
+}
+function clearResult(){
+  recipe.hidden=true;
+  plate.hidden=true;
+  actionLabel.hidden=true;
+  refresh();
+}
+restart.addEventListener('click',()=>perform(async()=>{
+  const wasOpen=opened;
+  selected.clear();
+  tray.replaceChildren();
+  clearResult();
+  delete pan.dataset.device;
+  setOpen(false);
+  status.textContent='小廚師正在準備下一輪…';
+  await Promise.all([walk('fridge'),wait(wasOpen?520:0)]);
+  restock();
+  setOpen(true);
+  await wait(520);
+  status.textContent='新一輪開始！'+mealHint(suggestedMeal);
+  inside.firstElementChild.focus();
+}));
+tool.addEventListener('change',clearResult);
+time.addEventListener('input',()=>{
+  const label=time.value+' 分鐘';
+  get('time-value').value=label;
+  time.setAttribute('aria-valuetext',label);
+  clearResult();
+});
+async function animateAppliance(dish,appliance,icons){
+  pan.dataset.device=appliance;
+  const loadingLabels={'微波爐':'放進微波爐','氣炸鍋':'放進炸籃','烤箱':'送進烤箱'};
+  actionLabel.textContent=loadingLabels[appliance]??'食材入鍋';
+  status.textContent='小廚師準備料理…';
+  actionLabel.hidden=false;
+  actionFood.textContent=icons;
+  actionFood.hidden=false;
+  actionFood.className='action-food dropping';
+  chef.classList.add('reach');
+  await wait(750);
+  const onStove=appliance==='瓦斯爐';
+  const soup=dish[0].endsWith('湯');
+  const cookingLabels={'電鍋':'蒸煮中','微波爐':'微波加熱中','氣炸鍋':'熱風氣炸中','烤箱':'烘烤中'};
+  actionLabel.textContent=onStove?(soup?'滾煮中':'翻炒中'):cookingLabels[appliance];
+  status.textContent=actionLabel.textContent+'…';
+  actionFood.className='action-food tossing';
+  actionFood.hidden=!onStove||soup;
+  pan.classList.add('working');
+  if(onStove&&!soup)pan.classList.add('tossing');
+  await wait(1500);
+  pan.classList.remove('working','tossing');
+  chef.classList.remove('reach');
+  actionFood.hidden=true;
+}
+function platedIcon(dishes){
+  if(dishes.length>1)return '🍱';
+  const [name,,,items]=dishes[0];
+  if(name.includes('湯'))return '🥣';
+  if(items.some(id=>['pasta','udon','glassNoodles'].includes(id)))return '🍜';
+  if(items.includes('rice'))return '🍛';
+  if(items.some(id=>['bread','steamedBun'].includes(id)))return '🥪';
+  return '🍽️';
+}
+async function animateCooking(dishes){
+  plate.hidden=true;
+  plate.classList.remove('revealed');
+  await walk('stove');
+  for(const dish of dishes.slice(0,2)){
+    const icons=dish[3].map(id=>foods[id][0]).join(' ');
+    for(const appliance of devicesFor(dish))await animateAppliance(dish,appliance,icons);
+  }
+  actionLabel.textContent='上菜囉！';
+  status.textContent='小廚師端著銀色餐罩跑過來…';
+  get('plated-food').textContent=platedIcon(dishes);
+  plate.hidden=false;
+  await walk('front');
+  await wait(200);
+  actionLabel.textContent=dishes.length>1?'全食材套餐':dishes[0][0];
+  chef.classList.add('reach');
+  plate.classList.add('revealed');
+  await wait(760);
+  chef.classList.remove('reach');
+}
+// Each method has its own compatible ingredients and preparation steps.
+function creativeMeals(appliances,minutes){
+  const options=[];
+  const nameOf=id=>foods[id][1];
+  function add(device,needed,base,toppings,title,steps){
+    if(!appliances.has(device)||needed>minutes||!selected.has(base))return;
+    const picked=toppings.filter(id=>selected.has(id));
+    if(!picked.length)return;
+    const names=picked.map(nameOf).join('、');
+    options.push([title(nameOf(base),names),device,needed,[base,...picked],steps(nameOf(base),names),true]);
+  }
+  for(const base of ['pasta','udon','glassNoodles']){
+    add('瓦斯爐',20,base,['tomato','onion','pepper','cabbage','mushroom','zucchini','carrot','scallion'],
+      (baseName,names)=>names+'炒'+baseName,
+      (baseName,names)=>baseName+'依包裝煮熟。'+names+'切薄片或細絲，用少量油炒熟，加一點煮麵水及醬油，拌入'+baseName+'炒勻。');
+  }
+  add('微波爐',8,'rice',['corn','edamame','chickpea','tofu','cheese','seaweed'],
+    (_,names)=>names+'暖拌飯',
+    (_,names)=>'白飯和'+names+'放進可微波的碗，大塊食材先切小。海苔若有選，留到加熱後再撒。加少許水、蓋上留縫的微波蓋，分次加熱並拌勻，直到整碗熱透。');
+  for(const base of ['bread','steamedBun']){
+    add('烤箱',18,base,['apple','banana','pineapple','cheese','butter'],
+      (baseName,names)=>names+'烤'+baseName,
+      (baseName,names)=>baseName+'切片。'+names+'切薄或抹開，鋪在表面，用預熱到 185°C 的烤箱烤約 7～9 分鐘，烤到邊緣酥脆。');
+  }
+  // Savory spreads can use loose aromatics if they are pressed into the topping.
+  if(['tomato','cheese','scallion'].some(id=>selected.has(id))){
+    add('烤箱',18,'bread',['garlic','butter','tomato','cheese','scallion'],
+      (_,names)=>names+'鹹烤吐司',
+      (_,names)=>'把選到的'+names+'備好。蒜頭與蔥要切細，番茄切薄片後拭乾，奶油軟化，起司切片。把配料薄鋪在吐司上，用預熱至 180°C 的烤箱烤約 7～9 分鐘，烤到邊緣金黃。');
+  }
+  add('氣炸鍋',28,'potato',['broccoli','pepper','onion','zucchini','carrot'],
+    (_,names)=>names+'香烤薯塊',
+    (_,names)=>'馬鈴薯切小塊，和切好的'+names+'分別拌少量油與鹽。薯塊以 190°C 先氣炸約 10 分鐘，再加入其餘配料烤約 8～12 分鐘，中途可搖晃炸籃，直到薯塊熟軟。');
+  add('電鍋',30,'sweetPotato',['squash','carrot','apple','chestnut'],
+    (_,names)=>names+'蒸地瓜盅',
+    (_,names)=>'地瓜與'+names+'切成小塊，放進耐熱深碗。電鍋外鍋加水，蒸到地瓜和配料都能輕鬆叉透，再依喜好拌成粗泥。');
+  return options;
+}
+// These vegetable and fruit sides can cover useful leftovers in a meal plan.
+function sideDishes(appliances,minutes){
+  const groups=[
+    ['電鍋',20,'清蒸蔬菜',['broccoli','greens','cabbage','carrot','squash','corn','edamame'],'切成小塊或短段，放在耐熱盤，用電鍋蒸至吃起來熟軟，再加鹽調味。'],
+    ['瓦斯爐',12,'快炒蔬菜',['broccoli','greens','cabbage','carrot','onion','pepper','mushroom','zucchini','scallion'],'切成薄片或小段，加少量油炒熟。若鍋內太乾，加一點水炒到蔬菜熟透。'],
+    ['微波爐',8,'溫豆小碗',['tofu','corn','edamame','chickpea','chestnut'],'大塊食材先切小，加少許水，放入可微波的碗並留縫加蓋，分次加熱拌勻至熱透。'],
+    ['氣炸鍋',20,'氣炸蔬菜',['broccoli','carrot','pepper','onion','zucchini','squash','eggplant'],'切成大小相近的小塊，拌油和鹽，以 185°C 氣炸約 10～15 分鐘，中途翻動，確認熟透。'],
+    ['烤箱',20,'烤水果盅',['apple','banana','pineapple'],'水果去皮或去核，切成適口塊放進烤皿，用預熱至 185°C 的烤箱烤到表面微焦。']
+  ];
+  return groups.flatMap(([device,needed,title,foodGroup,method])=>{
+    if(!appliances.has(device)||needed>minutes)return [];
+    const available=foodGroup.filter(id=>selected.has(id));
+    if(!available.length)return [];
+    const portions=available.length===1?[available]:[available,...available.map(id=>[id])];
+    return portions.map(items=>[title+'（'+items.map(id=>foods[id][1]).join('、')+'）',device,needed,items,method,true]);
+  });
+}
+function fullMealPlan(candidates,items,minutes){
+  // Each part gets its own share of the ingredients. Times are added conservatively.
+  const foodBit=new Map(items.map((id,index)=>[id,1n<<BigInt(index)]));
+  const full=(1n<<BigInt(items.length))-1n;
+  const options=candidates.map(dish=>({dish,mask:dish[3].reduce((mask,id)=>mask|foodBit.get(id),0n)}));
+  const byFood=items.map(id=>options.filter(option=>option.mask&foodBit.get(id)));
+  const failedBudget=new Map();
+  function search(remaining,budget){
+    if(remaining===0n)return [];
+    if((failedBudget.get(remaining)??-1)>=budget)return null;
+    let choices;
+    for(let i=0;i<items.length;i++){
+      if(!(remaining&(1n<<BigInt(i))))continue;
+      const fitting=byFood[i].filter(option=>(option.mask&remaining)===option.mask&&option.dish[2]<=budget);
+      if(!choices||fitting.length<choices.length)choices=fitting;
+      if(!choices.length)break;
+    }
+    for(const option of choices){
+      const rest=search(remaining^option.mask,budget-option.dish[2]);
+      if(rest)return [option.dish,...rest];
+    }
+    failedBudget.set(remaining,budget);
+    return null;
+  }
+  return search(full,minutes);
+}
+function recipeCard(dish){
+  const [name,,needed,items,steps,creative]=dish;
+  const card=document.createElement('article');
+  const title=document.createElement('h3');
+  title.textContent=name;
+  const details=document.createElement('p');
+  details.className='recipe-meta';
+  details.textContent=devicesFor(dish).join('＋')+' · '+needed+' 分鐘'+(creative?' · 創意搭配':'');
+  const ingredients=document.createElement('p');
+  ingredients.className='item-list';
+  ingredients.textContent='食材　'+items.map(id=>foods[id][1]).join('、');
+  const instructions=document.createElement('p');
+  instructions.textContent=steps;
+  card.append(title,details,ingredients,instructions);
+  return card;
+}
+cook.addEventListener('click',()=>perform(async()=>{
+  const appliances=chosenTools(), minutes=Number(time.value), ingredients=[...selected];
+  const candidates=recipes.filter(dish=>canUse(dish,appliances)&&dish[2]<=minutes&&dish[3].every(item=>selected.has(item)));
+  const ideas=[...creativeMeals(appliances,minutes),...sideDishes(appliances,minutes)];
+  candidates.push(...ideas.filter(idea=>!candidates.some(dish=>dish[0]===idea[0])));
+  const matches=candidates.filter(dish=>dish[3].length===ingredients.length);
+  const plan=matches.length?null:fullMealPlan(candidates,ingredients,minutes);
+  recipe.hidden=true;
+  const scene=get('scene');
+  scene.setAttribute('aria-busy','true');
+  tool.disabled=true;
+  time.disabled=true;
+  try{
+    if(matches.length||plan)await animateCooking(plan??[matches[0]]);
+    else{
+      plate.hidden=true;
+      actionLabel.hidden=true;
+    }
+    recipe.replaceChildren();
+    if(matches.length){
+      recipe.append(...matches.map(recipeCard));
+      status.textContent='料理完成！每一道都會用到你選的 '+ingredients.length+' 種食材。';
+    }else if(plan){
+      const title=document.createElement('h3');
+      title.className='meal-title';
+      const total=plan.reduce((minutes,dish)=>minutes+dish[2],0);
+      title.textContent='全食材套餐 · '+plan.length+' 道 · 共 '+total+' 分鐘';
+      recipe.append(title,...plan.map(recipeCard));
+      status.textContent='上菜了！這套餐用了你選的全部 '+ingredients.length+' 種食材。';
+    }else{
+      recipe.textContent='目前的器材和時間配不出能用完所有食材的料理。可以多勾一種器材、拉長時間，或把不想用的食材放回冰箱。';
+      status.textContent='這組食材還找不到完整搭配。';
+    }
+    recipe.hidden=false;
+  }finally{
+    scene.setAttribute('aria-busy','false');
+    tool.disabled=false;
+    time.disabled=false;
+  }
+}));
+</script>
+</body>
+</html>
